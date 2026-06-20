@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrueColours — Product Catalogue</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+  :root {
+    --black: #0a0a0a;
+    --surface: #111111;
+    --card: #181818;
+    --border: #2a2a2a;
+    --gold: #c9972e;
+    --gold-light: #e5b84a;
+    --white: #f0ece4;
+    --muted: #888;
+    --tag-bg: #1e1e1e;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .logo span { color: var(--white); }
+
+  .header-meta {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1208 60%, #0a0a0a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 3.5rem 2rem 3rem;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    line-height: 1.05;
+    color: var(--white);
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .hero p {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-stats {
+    margin-top: 2rem;
+    display: flex;
+    gap: 2.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: flex;
+    min-height: calc(100vh - 64px);
+  }
+
+  /* ── SIDEBAR ── */
+  aside {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 64px;
+    height: calc(100vh - 64px);
+    overflow-y: auto;
+    padding: 1.5rem 0;
+  }
+
+  aside::-webkit-scrollbar { width: 4px; }
+  aside::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .sidebar-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    padding: 0.4rem 1.2rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.5rem;
+  }
+
+  .sidebar-link {
+    display: block;
+    padding: 0.45rem 1.2rem;
+    font-size: 12.5px;
+    color: #aaa;
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sidebar-link:hover,
+  .sidebar-link.active {
+    color: var(--gold);
+    border-left-color: var(--gold);
+    background: rgba(201, 151, 46, 0.06);
+  }
+
+  /* ── MAIN ── */
+  main {
+    flex: 1;
+    padding: 2rem 2.5rem 4rem;
+    overflow-x: hidden;
+  }
+
+  /* ── SEARCH ── */
+  .search-bar {
+    position: relative;
+    margin-bottom: 2rem;
+    max-width: 480px;
+  }
+
+  .search-bar input {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    padding: 0.7rem 1rem 0.7rem 2.8rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-bar input:focus { border-color: var(--gold); }
+  .search-bar input::placeholder { color: var(--muted); }
+
+  .search-icon {
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  #search-count {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+
+  /* ── SECTION ── */
+  .cat-section {
+    margin-bottom: 3.5rem;
+    scroll-margin-top: 80px;
+  }
+
+  .cat-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cat-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: rgba(201,151,46,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cat-icon svg { color: var(--gold); }
+
+  .cat-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--white);
+  }
+
+  .cat-count {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2px 10px;
+    white-space: nowrap;
+  }
+
+  /* ── GRID ── */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+
+  /* ── CARD ── */
+  .product-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+
+  .product-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,151,46,0.15);
+  }
+
+  .card-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center;
+    background: #1a1a1a;
+    display: block;
+  }
+
+  .card-img-placeholder {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(135deg, #1a1a1a, #222);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-img-placeholder svg { color: #333; }
+
+  .card-body {
+    padding: 0.65rem 0.75rem 0.75rem;
+  }
+
+  .card-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.35;
+  }
+
+  .card-key {
+    margin-top: 4px;
+    font-size: 10px;
+    color: var(--muted);
+    font-family: monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ── NO RESULTS ── */
+  #no-results {
+    display: none;
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--muted);
+  }
+
+  #no-results svg { margin-bottom: 1rem; color: #333; }
+
+  /* ── LIGHTBOX ── */
+  #lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  #lightbox.open { display: flex; }
+
+  .lightbox-inner {
+    position: relative;
+    max-width: 520px;
+    width: 100%;
+  }
+
+  #lightbox img {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .lightbox-title {
+    margin-top: 1rem;
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--white);
+  }
+
+  .lightbox-key {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-family: monospace;
+  }
+
+  #lightbox-close {
+    position: absolute;
+    top: -2rem;
+    right: 0;
+    background: none;
+    border: none;
+    color: var(--white);
+    cursor: pointer;
+    font-size: 1.5rem;
+    line-height: 1;
+    padding: 4px;
+    opacity: 0.7;
+    transition: opacity 0.15s;
+  }
+
+  #lightbox-close:hover { opacity: 1; }
+
+  /* ── BACK TO TOP ── */
+  #btt {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 50;
+  }
+
+  #btt.show { opacity: 1; transform: translateY(0); }
+
+  /* ── HIDDEN ── */
+  .hidden { display: none !important; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    aside { display: none; }
+    main { padding: 1.5rem 1rem 3rem; }
+    .product-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">True<span>Colours</span></div>
+  <div class="header-meta">Paint &amp; Panel Supply Catalogue</div>
+</header>
+
+<div class="hero">
+  <h1>Complete <em>Product</em> Catalogue</h1>
+  <p>Automotive refinish, protective coatings, abrasives, wood finish &amp; workshop supplies.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">426</div><div class="stat-label">Total Products</div></div>
+    <div class="stat"><div class="stat-num">419</div><div class="stat-label">Unique Items</div></div>
+    <div class="stat"><div class="stat-num">25+</div><div class="stat-label">Categories</div></div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside id="sidebar">
+    <div class="sidebar-label">Categories</div>
+    <!-- filled by JS -->
+  </aside>
+
+  <main>
+    <div class="search-bar">
+      <svg class="search-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="search" placeholder="Search products…" autocomplete="off">
+      <div id="search-count"></div>
+    </div>
+
+    <div id="catalogue"></div>
+    <div id="no-results">
+      <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <p>No products match your search.</p>
+    </div>
+  </main>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <div class="lightbox-inner">
+    <button id="lightbox-close" aria-label="Close">✕</button>
+    <img id="lb-img" src="" alt="">
+    <div class="lightbox-title" id="lb-title"></div>
+    <div class="lightbox-key" id="lb-key"></div>
+  </div>
+</div>
+
+<!-- Back to top -->
+<button id="btt" aria-label="Back to top">↑</button>
+
+<script>
+const CATEGORIES = [
+  {
+    id: "automotive-autogold",
+    title: "Automotive / Paint Systems — Autogold",
+    icon: "🎨",
+    products: [
+      { name: "Paint Colour Matching", key: "paint-colour-matching", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663774664349/kHNFDxHPrYeBuJXA.png" },
+      { name: "Paint Code Matching", key: "paint-code-matching", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663774664349/PJsiasJYlBYJbnbs.png" },
+      { name: "Panel / Fuel Cap / Sample Matching", key: "panel-fuel-cap-sample-matching", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663774664349/OWDhxzQqpgqNQNXt.png" },
+      { name: "Basecoat Systems", key: "basecoat-systems", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663774664349/nkyJMcInTbLewSwO.png" },
+      { name: "Metallic Basecoat Systems", key: "metallic-basecoat-systems", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663774664349/bIfvlMVlThblnrrq.png" },
+      { name: "Autogold Basecoat Toners", key: "autogold-basecoat-toners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663774664349/HvzOVOyWdRUWsDuN.png" },
+      { name: "Autogold Basecoat Silvers", key: "autogold-basecoat-silvers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663774664349/biEDKJZPcflgGADD.png" },
+      { name: "Autogold Pearls", key: "autogold-pearls", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663774664349/lTdtSVxerLkTbKnj.png" },
+      { name: "Autogold Twinpack Toners", key: "autogold-twinpack-toners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663774664349/gfrJofanGNYzLPTw.png" },
+      { name: "Autogold Twinpack Clearcoat", key: "autogold-twinpack-clearcoat", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663774664349/xbUhTFdZtRbxprUc.png" },
+    ]
+  },
+  {
+    id: "automotive-batch2",
+    title: "Automotive Paint Systems — Extended",
+    icon: "🏭",
+    products: [
+      { name: "Autogold Primer", key: "autogold-primer", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/DOXpYiLhIbpzqYNX.webp" },
+      { name: "Autogold Solvents", key: "autogold-solvents", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/EdXMUWpHqZBcmdpp.webp" },
+      { name: "Autogold Accessories", key: "autogold-accessories", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/yczeUTZyaMEJVLwX.webp" },
+      { name: "Autogold2k Ultra Fast Clearcoat", key: "autogold2k-ultra-fast-clearcoat", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/ecvYTxIawTxBxFKh.webp" },
+      { name: "Autogold Automotive Clearcoat", key: "autogold-automotive-clearcoat", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/SrhVhetcospDcLCh.webp" },
+      { name: "Autogold Automotive Primer", key: "autogold-automotive-primer", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/oUGjROBRtWVtigHB.webp" },
+      { name: "Automotive Hardeners", key: "automotive-hardeners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/zmVVWowkyiWaTnhg.webp" },
+      { name: "Automotive Primers", key: "automotive-primers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/FcyPmEhENyNtRSpn.webp" },
+      { name: "Automotive Accessories", key: "automotive-accessories", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/OHVHKMrsOuBBvpar.webp" },
+      { name: "2K Paint Systems", key: "two-k-paint-systems", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/qLlzRwfqJJTttZPt.webp" },
+    ]
+  },
+  {
+    id: "clearcoats-autometallic",
+    title: "Clearcoats & Autometallic",
+    icon: "✨",
+    products: [
+      { name: "2K Clearcoats", key: "two-k-clearcoats", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/pavHkfAlxWQYeaWd.webp" },
+      { name: "High Gloss Clearcoats", key: "high-gloss-clearcoats", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/eIyJaNhwovrfGmIU.webp" },
+      { name: "Fast Clearcoats", key: "fast-clearcoats", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/tecxHyOQvOJBMrNI.webp" },
+      { name: "UV Resistant Clearcoats", key: "uv-resistant-clearcoats", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/FIJJrXAGGYMHBRxH.webp" },
+      { name: "Scratch Resistant Clearcoats", key: "scratch-resistant-clearcoats", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/LudywqHzmbKBbBMl.webp" },
+      { name: "Solvent Based Basecoat Support", key: "solvent-based-basecoat-support", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/rrYhfDcCUmBhWgVI.webp" },
+      { name: "Water Based Basecoat Support", key: "water-based-basecoat-support", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/FsbipkLeMEGsptPU.webp" },
+      { name: "Autometallic Toners", key: "autometallic-toners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/vTEMecVQTjZpwvOM.webp" },
+      { name: "Autometallic Basecoat Silvers", key: "autometallic-basecoat-silvers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/LSBJQxuvlOGuCTPV.webp" },
+      { name: "Autometallic Pearls", key: "autometallic-pearls", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/xhAVzTWiGYJqAukz.webp" },
+    ]
+  },
+  {
+    id: "luxline-luxprime",
+    title: "Luxline / Luxprime",
+    icon: "⚡",
+    products: [
+      { name: "Luxline Nitrocellulose Toners", key: "luxline-nitrocellulose-toners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/KTAYBAQzAltyCjtk.webp" },
+      { name: "Luxline N/C Primers", key: "luxline-n-c-primers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/hhfmGrgiKObaejvy.webp" },
+      { name: "Luxline N/C Toners Primers", key: "luxline-n-c-toners-primers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/UUKxoHoLTChQnTBF.webp" },
+      { name: "Luxline N/C High Gloss 300D Thinners", key: "luxline-n-c-high-gloss300d-thinners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/VexVLjASLbdKEOsW.webp" },
+      { name: "Satin Black", key: "satin-black", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/FlxYVryBLphPEyvt.webp" },
+      { name: "Matt Black", key: "matt-black", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/szSopCVUQxajJeWH.webp" },
+      { name: "Finishing Black", key: "finishing-black", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/lMdUMJMeYgMWlgwV.webp" },
+      { name: "Luxprime Nitrocellulose Metal Primers", key: "luxprime-nitrocellulose-metal-primers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/jJufZdWqzKCChWGj.webp" },
+      { name: "N/C Metal Primers", key: "n-c-metal-primers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/RqgGKAMRUSyPobFv.webp" },
+      { name: "Quick Drying Factory Mixed Colours", key: "quick-drying-factory-mixed-colours", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/JAeqgqrqDtimxTFe.webp" },
+      { name: "Luxline Luxprime (System)", key: "luxline-luxprime-system", img: "https://luxorpaints.co.za/wp-content/uploads/2021/06/Luxline_Luxprime-scaled-300x312.jpg" },
+    ]
+  },
+  {
+    id: "transline-commercial",
+    title: "Transline / Commercial Vehicles",
+    icon: "🚚",
+    products: [
+      { name: "Auto Paint Coating Primers", key: "auto-paint-coating-primers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/CjmOvnDwuZnSnqDY.webp" },
+      { name: "Primer And Thinner Support", key: "primer-and-thinner-support", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/wWOBlUBPtTNWvUYM.webp" },
+      { name: "Transline 2K Twinpack Coating Toners", key: "transline2k-twinpack-coating-toners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/bLLEncTiXLAkHesK.webp" },
+      { name: "Transline 2K Twinpack Hardeners", key: "transline2k-twinpack-hardeners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/gXZWvGjOKtcHlPDD.webp" },
+      { name: "Transline 2K Twinpack Primers", key: "transline2k-twinpack-primers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/qFvCLzDMDbsOitJU.webp" },
+      { name: "Transline Toners", key: "transline-toners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/xzgdmNREDGdzacKx.webp" },
+      { name: "Transline Hardeners", key: "transline-hardeners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/SUjruzgwskXxZBGr.webp" },
+      { name: "Transline Primers", key: "transline-primers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/yrDLqnkPCUIujeoI.webp" },
+      { name: "Commercial Vehicle Toners", key: "commercial-vehicle-toners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/CHbzjhqcdupNMQDt.webp" },
+      { name: "Commercial Vehicle Hardeners", key: "commercial-vehicle-hardeners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/DYowsHnbWaCGexAG.webp" },
+      { name: "Commercial Vehicle Primers", key: "commercial-vehicle-primers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/mVwxrFfNJNMIVklF.webp" },
+      { name: "Transline Basecoat Toners", key: "transline-basecoat-toners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/UbPjDAlnPIrerAHl.webp" },
+      { name: "Transline (System)", key: "transline-system", img: "https://luxorpaints.co.za/wp-content/uploads/2021/06/Luxor_transline-scaled-300x312.jpg" },
+      { name: "Truck Paint Systems", key: "truck-paint-systems", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/jyvDyFOFMgUCiZVI.jpg" },
+      { name: "Trailer Coatings", key: "trailer-coatings", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/epEtkVihTgdbLtTu.jpg" },
+      { name: "Machinery Coatings", key: "machinery-coatings", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/NPonVBgssSiiNgAF.jpg" },
+      { name: "Fleet Vehicle Paint Support", key: "fleet-vehicle-paint-support", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/GjLRhEDAdMLVIahE.jpg" },
+      { name: "Heavy Duty Refinish Products", key: "heavy-duty-refinish-products", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/qMTwoSlpafzCHyki.jpg" },
+      { name: "Weather Resistant Coatings", key: "weather-resistant-coatings", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/HlracIpZRphLzyHw.jpg" },
+    ]
+  },
+  {
+    id: "fillers-putties",
+    title: "Fillers & Putties",
+    icon: "🔧",
+    products: [
+      { name: "Body Filler", key: "body-filler", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/qyAweXJUIRDQhlfg.webp" },
+      { name: "Polyester Fillers", key: "polyester-fillers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/eEFDeXbwvwfJITKQ.webp" },
+      { name: "Putties", key: "putties", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/DGHvyOFqjXCOCWLq.webp" },
+      { name: "Fibrefiller", key: "fibrefiller", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/bEqGCuSlMPaQaCIo.webp" },
+      { name: "Fibreglass Body Filler", key: "fibreglass-body-filler", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/akRsMnHhWrZRCsjO.webp" },
+      { name: "Fibre Fillers", key: "fibre-fillers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/RIdNmdNZyrEaxwfg.webp" },
+      { name: "Plastic Repair Support", key: "plastic-repair-support", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/KOMQYPlPEBZIPuEa.webp" },
+      { name: "Polyester Fill Body Filler", key: "polyester-fill-body-filler", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/SQmiLxZBlykPDEAU.webp" },
+      { name: "Universal Body Filler", key: "universal-body-filler", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/UJaMawRPTNMBkSzH.webp" },
+      { name: "Bodyfiller Polyester Standard", key: "bodyfiller-polyester-standard", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/hxXaAxjkldUAPqZP.webp" },
+      { name: "Polyester Standard Multifiller", key: "polyester-standard-multifiller", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/pqlaUiWETdOuvgcr.webp" },
+      { name: "Micro Fine Stopper Super Smooth", key: "micro-fine-stopper-super-smooth", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/uhFMpJLlOwMFAnqp.webp" },
+      { name: "Ultra Light Bodyfiller", key: "ultra-light-bodyfiller", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/HEvJPKlYemvypIZk.webp" },
+      { name: "Ultra Light Range", key: "ultra-light-range", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/HMaldRwzLzmEjGsh.webp" },
+      { name: "Automotive Repair Support", key: "automotive-repair-support", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/ncAuSJSFpmUkKZKm.webp" },
+      { name: "Bodyfiller Multifiller", key: "bodyfiller-multifiller", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/ileBhUUoZUlZIvNj.jpg" },
+      { name: "Micro Fine Stopper", key: "micro-fine-stopper", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/DFfyQjbUurSXwqSw.jpg" },
+      { name: "Bodyfiller Microfine", key: "bodyfiller-microfine", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/ipBLinMITxVTLTqe.jpg" },
+      { name: "Bodyfiller Ultralight", key: "bodyfiller-ultralight", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/HwoculPaJtmgZpWX.jpg" },
+      { name: "Bodyfiller Fusion Filler", key: "bodyfiller-fusion-filler", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/fhAheVoBwRqcDNWB.jpg" },
+      { name: "Fusion Filla", key: "fusion-filla", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/cKybPuxzfiBicuWW.jpg" },
+      { name: "Fibreglass Fill Body Filler", key: "fibreglass-fill-body-filler", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/YrRinrVJbvLRLPOb.jpg" },
+      { name: "Sprayfiller Platinum", key: "sprayfiller-platinum", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/dNdSftrlmjohhuIj.jpg" },
+      { name: "Nitro Filler", key: "nitro-filler", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/oSWYeMlcSDpAAutv.jpg" },
+      { name: "Spot Putty", key: "spot-putty", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/RNEfeVxmSxZJkRMx.jpg" },
+      { name: "Bodyfiller Spotputty", key: "bodyfiller-spotputty", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/DHzoAvzmARirqTcT.jpg" },
+      { name: "Ultra Soft Filler", key: "ultra-soft-filler", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/wgcWWMkzPJbqEVMA.jpg" },
+      { name: "Ultra Smooth Filler", key: "ultra-smooth-filler", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/cFErcxPYSgiufEKD.jpg" },
+      { name: "Liquid Catalyst Hardeners", key: "liquid-catalyst-hardeners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/phFHIZlYfzmuacmC.jpg" },
+      { name: "Paste Hardeners", key: "paste-hardeners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/iDpkqheuzLGeQjvt.jpg" },
+      { name: "Repair Accessories", key: "repair-accessories", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/MDzladIqQbmHNHEy.jpg" },
+      { name: "Applicators", key: "applicators", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/IeicWZpfSKALSItk.jpg" },
+      { name: "Fibre Filler (Supplier)", key: "fibre-filler-supplier", img: "https://luxorpaints.co.za/wp-content/uploads/2021/06/Fibre_Filler-scaled-300x312.jpg" },
+      { name: "Fusion Filla (Supplier)", key: "fusion-filla-supplier", img: "https://luxorpaints.co.za/wp-content/uploads/2021/06/Fusion-Filla-scaled-300x312.jpg" },
+      { name: "Microfine (Supplier)", key: "microfine-supplier", img: "https://luxorpaints.co.za/wp-content/uploads/2021/06/Micro-Fine-scaled-300x312.jpg" },
+      { name: "Multi Filler (Supplier)", key: "multi-filler-supplier", img: "https://luxorpaints.co.za/wp-content/uploads/2021/06/Multifiller-scaled-300x312.jpg" },
+      { name: "Nitro Filler / Spot Putty (Supplier)", key: "nitro-filler-spot-putty-supplier", img: "https://luxorpaints.co.za/wp-content/uploads/2021/06/NitroFiller-scaled-300x312.jpg" },
+      { name: "Ultra Light Original (Supplier)", key: "ultra-light-original-supplier", img: "https://luxorpaints.co.za/wp-content/uploads/2021/06/Ultralight_Original-scaled-300x312.jpg" },
+      { name: "Ultrasmooth (Supplier)", key: "ultrasmooth-supplier", img: "https://luxorpaints.co.za/wp-content/uploads/2021/06/Ultralight_Smooth-scaled-300x312.jpg" },
+      { name: "Ultrasoft (Supplier)", key: "ultrasoft-supplier", img: "https://luxorpaints.co.za/wp-content/uploads/2021/06/Ultralight_Soft-scaled-300x312.jpg" },
+    ]
+  },
+  {
+    id: "protective-coatings",
+    title: "Protective & Industrial Coatings",
+    icon: "🛡️",
+    products: [
+      { name: "Protective Industrial Coatings", key: "protective-industrial-coatings", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/bKgVsTAjJLaSQTcq.webp" },
+      { name: "Epoxy Coatings", key: "epoxy-coatings", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/SZbdvsGDRJrvUzAs.webp" },
+      { name: "Polyurethane Coatings", key: "polyurethane-coatings", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/jCvUYVVtOzIrfoKB.webp" },
+      { name: "Alkyd Enamels", key: "alkyd-enamels", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/LJPXghzsrMmZczss.webp" },
+      { name: "Chlorinated Rubber Coatings", key: "chlorinated-rubber-coatings", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/PVpPRHSxlGzRdpxR.webp" },
+      { name: "Zinc Rich Primers", key: "zinc-rich-primers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/iqGpdYZsBwjcHQdk.webp" },
+      { name: "Industrial Thinners", key: "industrial-thinners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/ZJUWgbnTsyBhCyIZ.webp" },
+      { name: "Heat Resistant Coatings", key: "heat-resistant-coatings", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/nFUGnfktmnVGwtfr.webp" },
+      { name: "Luxcoat Protective Coatings", key: "luxcoat-protective-coatings", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/SsuJkoYelwhAiPSk.webp" },
+      { name: "Luxcoat Quickdrying", key: "luxcoat-quickdrying", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/EotzkCIIoXcSqLhR.webp" },
+      { name: "Luxcoat Quick Drying Coatings", key: "luxcoat-quick-drying-coatings", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/FaxYnbtdwcYZJARg.webp" },
+      { name: "Luxcoat QD Alkyd Primers", key: "luxcoat-quickdrying-alkyd-primers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/LtEHlVGJYaTyZvuH.webp" },
+      { name: "Luxcoat QD Factory Mixed Colours", key: "luxcoat-qd-factory-mixed-colours", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/aoVqDUMArfCgVeMW.webp" },
+      { name: "Luxcoat Enamel Thinners", key: "luxcoat-enamel-thinners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/rmuhXtjVCemYXySI.webp" },
+      { name: "Luxcoat DTM 2in1 Enamel", key: "luxcoat-dtm2-in1-enamel", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/wmRHmiVJruJUUTbN.webp" },
+      { name: "Luxcoat DTM Activator", key: "luxcoat-dtm-activator", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/yNjgDpgaBWZYqAHL.webp" },
+      { name: "Quick Drying Enamels", key: "quick-drying-enamels", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/nvrljMwSMUOBJIii.webp" },
+      { name: "DTM 3in1 1K Single Pack", key: "dtm3-in11k-single-pack", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/mUSXYAvBuyKzFJMN.webp" },
+      { name: "Self Etch Primers", key: "self-etch-primers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/SfjWriVxWAavgnHr.webp" },
+      { name: "Road Marking Paints", key: "road-marking-paints", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/AUtLxcYQcDvKFGCP.webp" },
+      { name: "Air Drying Enamels", key: "air-drying-enamels", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/EexsnsGnVjyFIuUV.webp" },
+      { name: "2K Epoxy Primers", key: "two-k-epoxy-primers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/JBOLhGzrilJxLNro.jpg" },
+      { name: "Direct To Metal Coatings", key: "direct-to-metal-coatings", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/scHRTlFyABgABELY.jpg" },
+      { name: "Protective Enamels", key: "protective-enamels", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/qubgTzatOXWZMpTd.jpg" },
+      { name: "Industrial Primers", key: "industrial-primers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/foxuRduEvSpfKNuB.jpg" },
+      { name: "Industrial Paints", key: "industrial-paints", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/rIxFnwwODMYIOUCm.jpg" },
+      { name: "Machinery Paints", key: "machinery-paints", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/WbXpgaeBnmjxWjoV.jpg" },
+      { name: "Gate Paints", key: "gate-paints", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/pTeBXAyhLICMHlLd.jpg" },
+      { name: "Equipment Coatings", key: "equipment-coatings", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/LvnWnJaieaXJjJDI.jpg" },
+      { name: "Gloss Toners", key: "gloss-toners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/WPODQppaQIsUMXcc.jpg" },
+      { name: "Gloss Tinted Colours", key: "gloss-tinted-colours", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/XXcckavTXUDoWzkT.jpg" },
+      { name: "Sheen Tinted Colours", key: "sheen-tinted-colours", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/wfaKAzrHkcSkvhBa.jpg" },
+      { name: "Matt Tinted Colours", key: "matt-tinted-colours", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/hbzvgMbaJAUUoVHI.jpg" },
+      { name: "Primer Tinted Colours", key: "primer-tinted-colours", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/WYQjdKmIpjKeDFwl.jpg" },
+      { name: "Luxcoat 2K Epoxy Primer", key: "luxcoat-two-k-epoxy-primer", img: "https://luxorpaints.co.za/wp-content/uploads/2021/06/Luxcoat_2K_epoxy_Primer-scaled-300x312.jpg" },
+      { name: "Luxcoat Air Drying Enamels", key: "luxcoat-air-drying-enamels", img: "https://luxorpaints.co.za/wp-content/uploads/2021/06/Luxcoat_Air_drying_enamel-scaled-300x312.jpg" },
+      { name: "Luxcoat DTM 2K Polyurethane", key: "luxcoat-dtm-two-k-polyurethane", img: "https://luxorpaints.co.za/wp-content/uploads/2021/06/Luxcoat_DTM_2K_polyurethane-scaled-300x312.jpg" },
+      { name: "Luxcoat DTM 3in1 Single Pack", key: "luxcoat-dtm-3-in-1-1-k-single-pack", img: "https://luxorpaints.co.za/wp-content/uploads/2021/05/Luxcoat_DTM_3in1-scaled-300x312.jpg" },
+      { name: "Luxcoat Quick Drying Enamel", key: "luxcoat-quick-drying-enamel", img: "https://luxorpaints.co.za/wp-content/uploads/2021/05/Luxcoat_quick_drying_enamels-scaled-300x312.jpg" },
+      { name: "Luxcoat Road Marking Paint", key: "luxcoat-road-marking-paint", img: "https://luxorpaints.co.za/wp-content/uploads/2021/06/Luxcoat_road_marking_paint-scaled-300x312.jpg" },
+      { name: "Luxcoat Self-Etch Primers", key: "luxcoat-self-etch-primers", img: "https://luxorpaints.co.za/wp-content/uploads/2021/06/Luxcoat_self_etch_Primer-scaled-300x312.jpg" },
+    ]
+  },
+  {
+    id: "chassis-underbody",
+    title: "Chassis & Underbody Protection",
+    icon: "🏗️",
+    products: [
+      { name: "Chassis Underbody Protection", key: "chassis-underbody-protection", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/wYbyfLpGVDhAYhFv.webp" },
+      { name: "Stone Chip Protection", key: "stone-chip-protection", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/xoZylLYOQiGKhoZj.webp" },
+      { name: "Underbody Coatings", key: "underbody-coatings", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/aetmDSzWKMjcUnvG.webp" },
+      { name: "Anti Corrosion Coatings", key: "anti-corrosion-coatings", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/PxZGgtRZgCKKtNxh.webp" },
+      { name: "Chassis Black", key: "chassis-black", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/auosFgqevRMYhJZK.webp" },
+      { name: "New Technology Chassis Black", key: "new-technology-chassis-black", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/VreTmtkVqUqpqeGA.webp" },
+      { name: "Stone Chip Sealer", key: "stone-chip-sealer", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/HcZaGTbKWysdfbKv.webp" },
+      { name: "Stone Chip Black", key: "stone-chip-black", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/sOjzWjvvLoAwAGqd.webp" },
+      { name: "Stone Chip Grey", key: "stone-chip-grey", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/NYlmmkXPCrKOTlzl.webp" },
+      { name: "Stone Chip White", key: "stone-chip-white", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/DtbNKFaUxyloholf.webp" },
+      { name: "Underbody Sealant", key: "underbody-sealant", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/ZdvAuZsCiMbfXPuC.webp" },
+      { name: "Ruffcote", key: "ruffcote", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/ogfnJWdGCzEcZmku.webp" },
+      { name: "Sealants", key: "sealants", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/SnKLBIbrUKkIquCC.webp" },
+      { name: "Scratch Remover & Stripping", key: "scratch-remover-and-stripping-products", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/aCvVpNJejxJdOPkr.webp" },
+      { name: "Rust Remover", key: "rust-remover", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/qdfUxBKlXxrzMuXT.webp" },
+      { name: "Paint Stripper", key: "paint-stripper", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/cxJBQtfVOGCuDXkz.webp" },
+    ]
+  },
+  {
+    id: "wood-finish",
+    title: "Wood Finish",
+    icon: "🪵",
+    products: [
+      { name: "Wood Finish", key: "wood-finish", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/ZhalmnaoSrTzBnie.webp" },
+      { name: "Polyurethane Wood Varnish", key: "polyurethane-wood-varnish", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/yfNlWDUurUWDNaHr.webp" },
+      { name: "Wood Stains", key: "wood-stains", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/CDQRRIIknhGKrdXx.webp" },
+      { name: "Wood Primers", key: "wood-primers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/KbZsnNXeRJXGXYSc.webp" },
+      { name: "N/C Wood Sealer", key: "n-c-wood-sealer", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/eCTKPEJGzCsWUtQA.webp" },
+      { name: "Wood Thinners", key: "wood-thinners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/yHcHZejToXAjladQ.webp" },
+      { name: "Wood Finish Clear Lacquer", key: "wood-finish-clear-lacquer", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/yTKNpMJhbStGKtnl.webp" },
+      { name: "Pigmented Lacquers", key: "pigmented-lacquers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/LNysdmzgRtlwJgLE.webp" },
+      { name: "Polyurethane Wood Finish", key: "polyurethane-wood-finish", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/aEubRDMJZcBIooyZ.webp" },
+      { name: "Solvent Based Wood Stains", key: "solvent-based-wood-stains", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/AncgzHvjuEYJxryb.webp" },
+      { name: "Water Based Wood Stains", key: "water-based-wood-stains", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/rXtBocsFdcJoIdci.webp" },
+      { name: "Wood Finish Support Products", key: "wood-finish-support-products", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/GMHRfMNRZigEiOhu.webp" },
+      { name: "Tyre Rubber Paint", key: "tyre-rubber-paint", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/PMRsUNeEBvtDlCet.webp" },
+      { name: "Wood Toners", key: "wood-toners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/sIqTejxTjKDaZLxB.jpg" },
+      { name: "Non Yellowing Clear Lacquer", key: "non-yellowing-clear-lacquer", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/KbrLbPTLsLbWGxYj.jpg" },
+      { name: "Non Yellowing Lacquers", key: "non-yellowing-lacquers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/pVxnANcBJubMypDT.jpg" },
+      { name: "Non Yellowing Pigmented Lacquer", key: "non-yellowing-pigmented-lacquer", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/OrhOwcvUoauClUoM.jpg" },
+      { name: "Wood Additives", key: "wood-additives", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/qvkpVWAaMQlNuSsl.jpg" },
+      { name: "Acid Catalysts", key: "acid-catalysts", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/eTBFrTHIpvRAsdQO.jpg" },
+      { name: "Nitrocellulose Lacquers Clear", key: "nitrocellulose-lacquers-clear", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/jgFCabSAkvcFhvFL.jpg" },
+      { name: "Nitrocellulose Tinted Colours", key: "nitrocellulose-tinted-colours", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/hsJsgnjGwwBJGIOj.jpg" },
+      { name: "Nitrocellulose Primer", key: "nitrocellulose-primer", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/MlJuxyRNMJgqiukW.jpg" },
+      { name: "Liming Spray", key: "liming-spray", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/XJLnetQIMsJJAxNw.jpg" },
+      { name: "Patina Stains", key: "patina-stains", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/SQEoHaQLQqqJUhco.jpg" },
+      { name: "Patina", key: "patina", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/KrwmgiKnrcxYbcUC.jpg" },
+      { name: "10% Dye Concentrate", key: "ten-percent-dye-concentrate", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/oQpfIlLNnwVpXNyU.jpg" },
+      { name: "Universal Stains Tinted Colours", key: "universal-stains-tinted-colours", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/fKRBPpfvrobvIoDo.jpg" },
+      { name: "Tinted Colours", key: "tinted-colours", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/muNsqnfcOSpMNFCr.jpg" },
+      { name: "Primers Tinted Colours", key: "primers-tinted-colours", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/yHjgorWfksXrxmQf.jpg" },
+      { name: "NC Lacquers Clear (Supplier)", key: "nc-lacquers-clear-supplier", img: "https://luxorpaints.co.za/wp-content/uploads/2021/06/Luxor_Wood_Finish_NC-scaled-300x312.jpg" },
+      { name: "Universal Stains (Supplier)", key: "universal-stains-supplier", img: "https://luxorpaints.co.za/wp-content/uploads/2021/06/Luxor_Wood_Finish_Universal_Stains-scaled-300x312.jpg" },
+      { name: "Woodlux Gloss Tinted Colours", key: "woodlux-gloss-tinted-colours", img: "https://luxorpaints.co.za/wp-content/uploads/2021/06/Luxor_Wood_Finish-scaled-300x312.jpg" },
+    ]
+  },
+  {
+    id: "solvents-thinners",
+    title: "Solvents & Thinners",
+    icon: "🧪",
+    products: [
+      { name: "Solvents Thinners", key: "solvents-thinners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/ZgeqQtWcdfJSsXMt.webp" },
+      { name: "General Purpose Thinners", key: "general-purpose-thinners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/qyJXhPByePDGCMhz.webp" },
+      { name: "High Gloss Thinners", key: "high-gloss-thinners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/OLWHaVBqkdHYRfSn.webp" },
+      { name: "Cleaning Solvents", key: "cleaning-solvents", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/GNnJxlBlsfwmGBlO.webp" },
+      { name: "Degreasers", key: "degreasers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/piOXhpQgTXhxUBQw.webp" },
+      { name: "Automotive Thinners", key: "automotive-thinners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/VLaXIgoomgONsnAG.webp" },
+      { name: "2K Thinners", key: "two-k-thinners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/vKZenRyURYeHOMEA.webp" },
+      { name: "Lacquer Thinners", key: "lacquer-thinners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/eWElnCMBoaxQNMTp.webp" },
+      { name: "Basecoat Thinners", key: "basecoat-thinners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/ocDrtMLdvayinAjQ.webp" },
+      { name: "Retarders", key: "retarders", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/LoBLvqlmTQDUKQMO.webp" },
+      { name: "Automotive Thinners Premium", key: "automotive-thinners-premium", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/xBPfwWjdOprdXukl.webp" },
+      { name: "2K Thinners Fast", key: "two-k-thinners-fast", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/rfqnHKboTnQmqrcq.webp" },
+      { name: "2K Thinners Medium", key: "two-k-thinners-medium", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/xlVIspgXpivveyEV.webp" },
+      { name: "2K Thinners Slow", key: "two-k-thinners-slow", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/FmQBEhGkcqfrDKkM.webp" },
+      { name: "300D Thinners", key: "three-hundred-d-thinners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/SUiNWrSJnchGpEiD.jpg" },
+      { name: "Enamel Thinners", key: "enamel-thinners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/qWEpDgbniQVqxKuk.jpg" },
+      { name: "Body Prep", key: "body-prep", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/ThJUllxjdocgpcSu.jpg" },
+      { name: "Benzine", key: "benzine", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/wtrkRMIKLQMLkMoz.jpg" },
+      { name: "Acetone", key: "acetone", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/lmvoblBGcNZrbnRm.jpg" },
+      { name: "N/C High Gloss 300D Thinners", key: "nc-high-gloss-300d-thinners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/bRwjKEhvXrmRFqjO.jpg" },
+      { name: "Luxprime Lacquer Thinners", key: "luxprime-lacquer-thinners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/fXtOFQxfdVkFiCQk.jpg" },
+      { name: "Paint Cleaning Support", key: "paint-cleaning-support", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/nsswvEgVPQiPqeOQ.jpg" },
+      { name: "Reducers", key: "reducers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/rbfJkGpBboPaqWcC.jpg" },
+      { name: "Paint System Support Liquids", key: "paint-system-support-liquids", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/VMfhbcPksIxhQaJV.jpg" },
+    ]
+  },
+  {
+    id: "masking-tapes",
+    title: "Masking & Tapes",
+    icon: "🎗️",
+    products: [
+      { name: "Masking Tapes", key: "masking-tapes", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/aXnYFoguaDnGfQdP.webp" },
+      { name: "Automotive Masking Tape", key: "automotive-masking-tape", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/QxrHWtHsTjhnjczJ.webp" },
+      { name: "Fine Line Tape", key: "fine-line-tape", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/cZBctkXPNxMWcxgB.webp" },
+      { name: "Masking Film", key: "masking-film", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/UdffmnupAqUydsNx.webp" },
+      { name: "Masking Tape Premium", key: "masking-tape-premium", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/wVFcEtuFTRxldFwc.webp" },
+      { name: "Masking Tape Standard", key: "masking-tape-standard", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/aFfgyNXvHTzEGOtj.webp" },
+      { name: "Masking Paper Premium", key: "masking-paper-premium", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/JAPzuXujyCkmbmQh.webp" },
+      { name: "Masking Paper Standard", key: "masking-paper-standard", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/sNaTCDSTRSlSlCpl.webp" },
+      { name: "PVC Fine Line Tape", key: "pvc-fine-line-tape", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/zwHHmDCrbwqqkwEy.webp" },
+      { name: "Masking Foam Tape", key: "masking-foam-tape", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/ZBHnwZFBOvnyFQfM.webp" },
+      { name: "Seam Sealing Tape", key: "seam-sealing-tape", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/qFMfmVdaJunEyxvL.jpg" },
+      { name: "Customising Tape", key: "customising-tape", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/ofvWKyLoVRqkMoMc.jpg" },
+      { name: "Striping Tape", key: "striping-tape", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/NZEuKHAaoFynbgWO.jpg" },
+      { name: "Clear Logo Tape", key: "clear-logo-tape", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/WHOeKutdFycxDVAI.jpg" },
+      { name: "Heavy Duty Double Sided Tape", key: "heavy-duty-double-sided-tape", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/LVRHzDGFnpFSpzfV.jpg" },
+      { name: "Double Sided Foam Tape", key: "double-sided-foam-tape", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/YjrNyEehuQDaTwGB.jpg" },
+      { name: "PVC Electrical Insulation Tape", key: "pvc-electrical-insulation-tape", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/dsxTeQQgEVuQzEmu.jpg" },
+      { name: "Automotive Yellow Masking Tape", key: "automotive-yellow-masking-tape", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/DBSpfugbqfIBTUYG.jpg" },
+      { name: "Masking Paper Roll", key: "masking-paper-roll", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/agMOdoxwpRGSLxvi.jpg" },
+      { name: "Overspray Masking Foil", key: "overspray-masking-foil", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/DvWATmBhRgWAtIon.jpg" },
+      { name: "Masking Film Rolls", key: "masking-film-rolls", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/MoEaUtwaPeiUmbqn.jpg" },
+      { name: "Plastic Masking Film Rolls", key: "plastic-masking-film-rolls", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/qnpDUSraRxLDwJUY.jpg" },
+      { name: "Jumbo Masking Film Roll", key: "jumbo-masking-film-roll", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/yuSFbRAJqkJKnVyy.jpg" },
+      { name: "Buff Tapes", key: "buff-tapes", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/qHkzxzjdtvywdVgN.jpg" },
+      { name: "Water Based Acrylic Buff Tapes", key: "water-based-acrylic-buff-tapes", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/mkfZRrrvEVfxRxRE.jpg" },
+      { name: "Grey Duct Tape", key: "grey-duct-tape", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/mVFoPRPCaYSpXeKp.jpg" },
+      { name: "Black Duct Tape", key: "black-duct-tape", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/MctSBSiZlNvJJczW.jpg" },
+    ]
+  },
+  {
+    id: "abrasives",
+    title: "Abrasives & Sanding",
+    icon: "🗃️",
+    products: [
+      { name: "Abrasives", key: "abrasives", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/xxaGsvZymwbsLiaN.webp" },
+      { name: "Sanding Discs", key: "sanding-discs", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/BwDgmWohZBCFWcHY.webp" },
+      { name: "Sanding Sheets", key: "sanding-sheets", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/GZzvYowmKltwwcPg.webp" },
+      { name: "Sanding Rolls", key: "sanding-rolls", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/mMLwDkRYoyQSqVaS.webp" },
+      { name: "Abrasive Sanding Sponges", key: "abrasive-sanding-sponges", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/HghCSriqeQBentVX.webp" },
+      { name: "Scuff Pads", key: "scuff-pads", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/hYBnHJYSKSkrcXsP.webp" },
+      { name: "Waterproof Sanding Paper", key: "waterproof-sanding-paper", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/gTEpkVjGjpwUEuVT.webp" },
+      { name: "Abrasive Accessories", key: "abrasive-accessories", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/LEOzSUftXEcDECdV.webp" },
+      { name: "Eagle Waterpaper", key: "eagle-waterpaper", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/FnGmzCVxdvjoToui.jpg" },
+      { name: "Waterpaper PS11", key: "waterpaper-ps11", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/WyqDEUSienPBvvND.jpg" },
+      { name: "Resin Fibre Discs", key: "resin-fibre-discs", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/HXjzhFZeFYjZxqsL.jpg" },
+      { name: "Hookit Discs", key: "hookit-discs", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/KtvwLTRxCqrdWbdn.jpg" },
+      { name: "Sandpaper", key: "sandpaper", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/UtAAooxLYwEXczH.jpg" },
+      { name: "Super Fine Sanding Sponges", key: "super-fine-sanding-sponges", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/PJaCmrcLBVqVXvUz.jpg" },
+      { name: "Ultra Fine Sanding Sponges", key: "ultra-fine-sanding-sponges", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/xAVKKMsHckLFoqHm.jpg" },
+      { name: "Fine Sanding Sponges", key: "fine-sanding-sponges", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/CEMYJeBheEDsZjJS.jpg" },
+      { name: "Medium Sanding Sponges", key: "medium-sanding-sponges", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/AfPsEjTyYsvHIowt.jpg" },
+      { name: "Scotch Brite Hand Pads", key: "scotch-brite-hand-pads", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/kCqqqUZPmiXXfMky.jpg" },
+      { name: "Ultra Fine Hand Pads", key: "ultra-fine-hand-pads", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/umFgsiYUPHFleFhE.jpg" },
+      { name: "General Purpose Hand Pads", key: "general-purpose-hand-pads", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/ERMeYEorduAOFlmK.jpg" },
+      { name: "Production Paper Rolls", key: "production-paper-rolls", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/FbsTutygCxFwSnvj.jpg" },
+      { name: "Klingspor Production Rolls", key: "klingspor-production-rolls", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/cBlyoVHLrsnUEAZb.jpg" },
+      { name: "P36 Production Paper Roll", key: "p36-production-paper-roll", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/TFrjdcLaRTFlMGlF.jpg" },
+      { name: "P60 Production Paper Roll", key: "p60-production-paper-roll", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/JlsvljHrwTLAOycQ.jpg" },
+      { name: "P80 Production Paper Roll", key: "p80-production-paper-roll", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/UTeFZPLKgUAoOafB.jpg" },
+      { name: "P120 Production Paper Roll", key: "p120-production-paper-roll", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/aAVvDQUXHzSlXzUf.jpg" },
+      { name: "Indasa Abrasives", key: "indasa-abrasives", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/OiDioTGlQysHzsbb.jpg" },
+      { name: "Indasa Tools Accessories", key: "indasa-tools-accessories", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/pzthuoeMjPsEUiUU.jpg" },
+      { name: "Sanding Equipment & Supplies", key: "sanding-equipment-and-supplies", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/JGXVByylJlmQTQKI.jpg" },
+      { name: "Speed Files", key: "speed-files", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/DhsIkHGMhQyYqiCx.jpg" },
+      { name: "Wooden Speed Files", key: "wooden-speed-files", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/eWXeqHsibCOTHLEA.jpg" },
+      { name: "Rubber Eraser Pads", key: "rubber-eraser-pads", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/KeEjgbMNUxhtNBCs.jpg" },
+      { name: "Grip Converters", key: "grip-converters", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/NiqzepgPXakCCwQX.jpg" },
+      { name: "Interface Pads", key: "interface-pads", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/XLfvvkOHBfJoGeLX.jpg" },
+      { name: "Backup Pad 125mm Plain", key: "backup-pad-125mm-plain", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/qUTxQnObVBvbWNtG.jpg" },
+      { name: "Backup Pad 150mm Plain", key: "backup-pad-150mm-plain", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/lIGlfyLOxgrPwpyY.jpg" },
+      { name: "Backup Pad 150mm 6 Hole", key: "backup-pad-150mm-6-hole", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/REApLSwTagcmUQBO.jpg" },
+      { name: "Backup Pad 150mm Multihole", key: "backup-pad-150mm-multihole", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/DEgasTMnKVEYXuuD.jpg" },
+      { name: "Bulldog 150mm Backup Pad", key: "bulldog-150mm-backup-pad", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/GtCCoBnquTjkUvMT.jpg" },
+      { name: "Backup Pad 77mm Plain", key: "backup-pad-77mm-plain", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/fNZVzDaiufbuSTGc.jpg" },
+      { name: "Vinyl Face Backup Pad", key: "vinyl-face-backup-pad", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/TgBfeuhSYhrbNaOn.jpg" },
+      { name: "Backup Pad 150mm 53 Holes", key: "backup-pad-150mm-53-holes", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/fistKYMiFhXzDxZc.jpg" },
+      { name: "Drill Pads Grip", key: "drill-pads-grip", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/ocyQRLwymivsbyvb.jpg" },
+      { name: "Resin Fibre Backup Pad", key: "resin-fibre-backup-pad", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/PHOHZZJxWLadeZgu.jpg" },
+    ]
+  },
+  {
+    id: "polishing",
+    title: "Polishing & Final Finish",
+    icon: "💎",
+    products: [
+      { name: "Polishing Pads", key: "polishing-pads", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/DtfApecLJRsLTAAa.webp" },
+      { name: "Wool Polishing Pads", key: "wool-polishing-pads", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/ZUKHBfMMAcdoXLAa.webp" },
+      { name: "Foam Polishing Pads", key: "foam-polishing-pads", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/bedOKVEncSoHfEVl.webp" },
+      { name: "Polishing Compounds", key: "polishing-compounds", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/zhFBHsmUsvtgOfph.webp" },
+      { name: "Cutting Compounds", key: "cutting-compounds", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/dyzhobVTnEoXGzYD.webp" },
+      { name: "Finishing Polishes", key: "finishing-polishes", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/qjCcJguuhsEvFVuo.webp" },
+      { name: "Polishing Accessories", key: "polishing-accessories", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/TYSZsRPGDgBvmHlu.webp" },
+      { name: "Microfibre Cloths", key: "microfibre-cloths", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/WPBbdtGiiTYhyMAc.webp" },
+      { name: "Polishing Pad White Finishing", key: "polishing-pad-white-finishing", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/dAtdXhPGBzaTGcAs.jpg" },
+      { name: "Polishing Pad Orange Medium Cut", key: "polishing-pad-orange-medium-cut", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/RCmPoCDSPGaoYthG.jpg" },
+      { name: "Polishing Pad Yellow Light Cut", key: "polishing-pad-yellow-light-cut", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/NIBWDldZvhTliXGT.jpg" },
+      { name: "Polishing Pad Black Finishing", key: "polishing-pad-black-finishing", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/WyCGqtudGYkRllog.jpg" },
+      { name: "Polishing Pad Green Heavy Cut", key: "polishing-pad-green-heavy-cut", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/rKArhDnctgYgNfIK.jpg" },
+      { name: "Polishing Pad Blue Ultra Fine", key: "polishing-pad-blue-ultra-fine", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/yoAhphTwkBbUXcAF.jpg" },
+      { name: "Lambswool Polishing Pad", key: "lambswool-polishing-pad", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/UprmcpyOsppbdfAj.jpg" },
+      { name: "Microfibre Polishing Pad", key: "microfibre-polishing-pad", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/SsTBQgcXrzTaDUFM.jpg" },
+      { name: "Heavy Cut Compound", key: "heavy-cut-compound", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/MxNMDZHBvcBuMgw.jpg" },
+      { name: "Medium Cut Compound", key: "medium-cut-compound", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/kngnYhflUoINUGaC.jpg" },
+      { name: "Fine Cut Compound", key: "fine-cut-compound", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/dMOpXcelIasChwUh.jpg" },
+      { name: "Ultra Fine Compound", key: "ultra-fine-compound", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/cnNHqzRBCMYlDCRr.jpg" },
+      { name: "Swirl Remover", key: "swirl-remover", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/EEMBlehXtwlEiFJH.jpg" },
+      { name: "Finishing Polish", key: "finishing-polish", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/fBsbUgleriVHFxZs.jpg" },
+      { name: "One Step Compound", key: "one-step-compound", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/lsXwteuUksaivUwv.jpg" },
+      { name: "Hand Polish", key: "hand-polish", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/sZxIlZAYYJLVIFrD.jpg" },
+      { name: "Carnauba Wax", key: "carnauba-wax", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/RMTnwQsEuvMdZAuD.jpg" },
+      { name: "Liquid Wax", key: "liquid-wax", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/OcORcYwfApCPsODs.jpg" },
+      { name: "Spray Wax", key: "spray-wax", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/fXcarIJWBZJrMALa.jpg" },
+      { name: "Paint Sealant", key: "paint-sealant", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/lwcIjPnFxQBwBVPR.jpg" },
+      { name: "Quick Detailer", key: "quick-detailer", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/tYOnyCNCgjNISxlN.jpg" },
+      { name: "Glass Cleaner", key: "glass-cleaner", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/EjZHiNLJkzGeewIa.jpg" },
+      { name: "Interior Cleaner", key: "interior-cleaner", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/OunsviYAKWfSRGcJ.jpg" },
+      { name: "Clay Bar", key: "clay-bar", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/rqzRAVHFGoXjZRue.jpg" },
+      { name: "Tar Remover", key: "tar-remover", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/tDmTYMAgdbzIdCKD.jpg" },
+      { name: "Iron Remover", key: "iron-remover", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/QvQdYUztBGZRozqj.jpg" },
+      { name: "Panel Wipe", key: "panel-wipe", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/ICFuMCjlcniUKFCA.jpg" },
+      { name: "Tack Cloths", key: "tack-cloths", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/zsTUHpWxuRyKmqKJ.jpg" },
+    ]
+  },
+  {
+    id: "spray-workshop",
+    title: "Spray Tools & Workshop",
+    icon: "🔫",
+    products: [
+      { name: "Spray Tools Workshop Supplies", key: "spray-tools-workshop-supplies", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/rBdhlTFzxhiNmoDX.webp" },
+      { name: "Spray Guns", key: "spray-guns", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/NSsDgfTYAskmZczv.webp" },
+      { name: "Spray Gun Cleaning Kits", key: "spray-gun-cleaning-kits", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/xkQkznARmlXYgLWX.webp" },
+      { name: "Air Compressors", key: "air-compressors", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/iavXzdjXBaeZjfvS.webp" },
+      { name: "Air Filters Regulators", key: "air-filters-regulators", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/puKOwdusfIMaPKGZ.webp" },
+      { name: "Workshop Safety Equipment", key: "workshop-safety-equipment", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/vuDmKudaHbKEzsBA.webp" },
+      { name: "Personal Protective Equipment", key: "personal-protective-equipment", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/iSBckRAxNWmyShoB.webp" },
+      { name: "Workshop Lighting", key: "workshop-lighting", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/FidPXcLDHxEAZlwT.webp" },
+      { name: "Mixing Cups Lids", key: "mixing-cups-lids", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/JELXogxKYNNizbIp.webp" },
+      { name: "Paint Strainers", key: "paint-strainers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/XzltzUkqPnuRnwZI.webp" },
+      { name: "HVLP Spray Gun", key: "hvlp-spray-gun", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/mGOAdPJPMFBuPPMT.jpg" },
+      { name: "HVLP Mini Spray Gun", key: "hvlp-mini-spray-gun", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/RAMGDgtoKmqGbJth.jpg" },
+      { name: "Touch Up Spray Gun", key: "touch-up-spray-gun", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/zorsDUWFMamcQcCu.jpg" },
+      { name: "Undercoat Spray Gun", key: "undercoat-spray-gun", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/mXxVLatXZkSIUTxm.jpg" },
+      { name: "Seam Sealer Gun", key: "seam-sealer-gun", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/cavkIoAPTJbymPdp.jpg" },
+      { name: "Dual Action Polisher", key: "dual-action-polisher", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/sNYBqRxywGGIGfMc.jpg" },
+      { name: "Rotary Polisher", key: "rotary-polisher", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/ijgEMWAPYtVGCVKN.jpg" },
+      { name: "Air Sander 150mm", key: "air-sander-150mm", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/YZSQlqkeNlPLUubb.jpg" },
+      { name: "Air Sander 125mm", key: "air-sander-125mm", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/HBFREXlkMdCrUypI.jpg" },
+      { name: "Spray Booth Filters", key: "spray-booth-filters", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/LteLWBTIiuCHXSCP.jpg" },
+      { name: "Spray Booth Light Tubes", key: "spray-booth-light-tubes", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/DgsOVWhuXObnWKYd.jpg" },
+      { name: "Workshop Overalls", key: "workshop-overalls", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/KSsCRUxpoaBqhERx.jpg" },
+      { name: "Dust Masks", key: "dust-masks", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/wmEGQtEcDEXMiyri.jpg" },
+      { name: "Nitrile Gloves", key: "nitrile-gloves", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/pjkyZjQwcVFCcEoV.jpg" },
+      { name: "Paint Strainer Bags", key: "paint-strainer-bags", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/wtIKGqgVlRYAcmRZ.jpg" },
+      { name: "Mixing Cups", key: "mixing-cups", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/RaDfZfIaAwBiyBVj.jpg" },
+      { name: "Mixing Sticks", key: "mixing-sticks", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/aZSlmjvuCnMvYJdz.jpg" },
+      { name: "Spray Gun Cleaning Brushes", key: "spray-gun-cleaning-brushes", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/SjdhKuZKMekhKKlm.jpg" },
+      { name: "Spray Gun Cleaning Kit", key: "spray-gun-cleaning-kit", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/VXWlZUaMAFOdmrVW.jpg" },
+      { name: "Body Filler Spreaders", key: "body-filler-spreaders", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/DjRHCJLdeujGHLOx.jpg" },
+      { name: "Plastic Spreaders", key: "plastic-spreaders", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/WvltVcqAlnVVPpAk.jpg" },
+      { name: "Masking Machine", key: "masking-machine", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/LzPPcYPnnHCNfvHF.jpg" },
+      { name: "Paint Mixing Boards", key: "paint-mixing-boards", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/GzHhjkDNLvOAqeOM.jpg" },
+      { name: "Spray Gun Cups", key: "spray-gun-cups", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/YNTIEHJEfiEPHGvs.jpg" },
+      { name: "Spray Gun Filters", key: "spray-gun-filters", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/dtqmtdjEUdugdPhX.jpg" },
+      { name: "Air Line Filters", key: "air-line-filters", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/dDZCaWHDZvrUXmNb.jpg" },
+      { name: "Spray Gun Pressure Regulator", key: "spray-gun-pressure-regulator", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/SHboceISxaukhFpJ.jpg" },
+      { name: "Spray Gun Spanner Kit", key: "spray-gun-spanner-kit", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/objrICinxRhuingF.jpg" },
+      { name: "Air Blow Gun", key: "air-blow-gun", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/hRVfulAGEitzwrhX.jpg" },
+      { name: "Air Hose Fittings", key: "air-hose-fittings", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/VBIGXHvtQaBDAowO.jpg" },
+      { name: "Spray Gun Nozzle Set", key: "spray-gun-nozzle-set", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/kjBIYnUYrYZKlhPR.jpg" },
+      { name: "Viscosity Cup", key: "viscosity-cup", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/OruaBSaeLnXExiAg.jpg" },
+      { name: "Foam Applicator Pads", key: "foam-applicator-pads", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/aGbpqavaTiNDoqmN.jpg" },
+    ]
+  },
+  {
+    id: "fibreglass-tyre-wheel",
+    title: "Fibreglass / Tyre & Wheel",
+    icon: "🔩",
+    products: [
+      { name: "Fibreglass Tyre Wheel", key: "fibreglass-tyre-wheel", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/DZZivKPyLDwVtCcL.webp" },
+      { name: "Fibreglass Repair Kits", key: "fibreglass-repair-kits", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/eJDaVCAFfdeDvGBV.webp" },
+      { name: "Tyre Dressings", key: "tyre-dressings", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/kBCXsXVKeHLGjYRb.webp" },
+      { name: "Wheel Cleaners", key: "wheel-cleaners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/pMXRldZTMjgUSohC.webp" },
+      { name: "Alloy Wheel Repair Kits", key: "alloy-wheel-repair-kits", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/tIWCgFEKHGBuSurD.webp" },
+      { name: "Wheel Paints", key: "wheel-paints", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/KIInZBUJxObrfOhp.webp" },
+      { name: "Silver Wheel Paint", key: "silver-wheel-paint", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/bUAAVShaJkSOUYuN.webp" },
+      { name: "Black Wheel Paint", key: "black-wheel-paint", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/WZKICMcLfYwKhfGt.webp" },
+      { name: "Wheel Clearcoats", key: "wheel-clearcoats", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/cgvXWjPZePBvqNHj.webp" },
+      { name: "Tyre And Wheel Accessories", key: "tyre-and-wheel-accessories", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/tRpUKhWsbVEQpAXY.webp" },
+      { name: "Tyre Mag Wheel Paint", key: "tyre-mag-wheel-paint", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779373487/gqhhLpBHDBgRGwdW.webp" },
+      { name: "Fibreglass Mat", key: "fibreglass-mat", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/mpRwVdUVTmHcsVsu.jpg" },
+      { name: "Fibreglass Resin", key: "fibreglass-resin", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/EMkyrbjvxhyFXSuw.jpg" },
+      { name: "Fibreglass Repair Kit", key: "fibreglass-repair-kit", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/iKXrNfQRJYmOFMhk.jpg" },
+      { name: "Tyre Paint", key: "tyre-paint", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/mxbYbbgEVRweUhXW.jpg" },
+      { name: "Tyre Shine", key: "tyre-shine", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/FUiOfIdWsGoWBAbf.jpg" },
+      { name: "Wheel Cleaner", key: "wheel-cleaner", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/jAdIjZgszvuLOjha.jpg" },
+      { name: "Wheel Paint", key: "wheel-paint", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/oJVzUlnFKPWOYbJM.jpg" },
+      { name: "Alloy Wheel Repair Kit", key: "alloy-wheel-repair-kit", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/WkaJxrneaoWminpm.jpg" },
+      { name: "Tyre Valve Caps", key: "tyre-valve-caps", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/nptHdGJYKGhpcvwZ.jpg" },
+      { name: "Wheel Weights", key: "wheel-weights", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/TmloTZODPyDzxSIg.jpg" },
+      { name: "Tyre Inflator", key: "tyre-inflator", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/OzEKRFiIxGgEWhoG.jpg" },
+      { name: "Tyre Repair Kit", key: "tyre-repair-kit", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/ZPXojYTxCIPpthjc.jpg" },
+      { name: "Wheel Arch Liner", key: "wheel-arch-liner", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/BrDnNCCprYwyoVTV.jpg" },
+    ]
+  },
+  {
+    id: "autogold-master",
+    title: "Autogold / Autometallic — Master Set",
+    icon: "🌟",
+    products: [
+      { name: "Autogold Basecoat System", key: "autogold-basecoat-system", img: "https://luxorpaints.co.za/wp-content/uploads/2021/06/Autogold_Basecoat_System-scaled-300x312.jpg" },
+      { name: "Autogold Twinpack System", key: "autogold-twinpack-system", img: "https://luxorpaints.co.za/wp-content/uploads/2021/06/Autogold_Twinpack_System-scaled-300x312.jpg" },
+      { name: "Autometallic Basecoat System", key: "autometallic-basecoat-system", img: "https://luxorpaints.co.za/wp-content/uploads/2021/06/Autometallic_Basecoat_System-scaled-300x312.jpg" },
+      { name: "Paint Colour Matching (Alt)", key: "paint-colour-matching-alt", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/YnJlYWbmnQRJqJUm.jpg" },
+      { name: "Paint Code Matching (Alt)", key: "paint-code-matching-alt", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/VzQZNMELItiSwzGg.jpg" },
+      { name: "Panel Fuel Cap Sample Matching (Alt)", key: "panel-fuel-cap-sample-matching-alt", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/KejnfTBCTVXSGqCB.jpg" },
+      { name: "Basecoat Systems (Alt)", key: "basecoat-systems-alt", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/HrIzlNjwRScdrHya.jpg" },
+      { name: "Metallic Basecoat Systems (Alt)", key: "metallic-basecoat-systems-alt", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/TZRUUpmGetxDvfhg.jpg" },
+      { name: "Autogold Basecoat Toners (Alt)", key: "autogold-basecoat-toners-alt", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/hXpHWwfcDTmviQzZ.jpg" },
+      { name: "Autogold Basecoat Silvers (Alt)", key: "autogold-basecoat-silvers-alt", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/LnuBIwNTyGsKRUqx.jpg" },
+      { name: "Autogold Pearls (Alt)", key: "autogold-pearls-alt", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/hsFGebZbGdtTFyfN.jpg" },
+      { name: "Autogold Twinpack Toners (Alt)", key: "autogold-twinpack-toners-alt", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/vHwfriEXLwHdhfAO.jpg" },
+      { name: "Autogold Twinpack Clearcoat (Alt)", key: "autogold-twinpack-clearcoat-alt", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/MiPjKUxDpAmPejWz.jpg" },
+      { name: "Autogold Tinted Clear Bases", key: "autogold-tinted-clear-bases", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/yPWJtqlnNjbOoLBW.jpg" },
+      { name: "Autogold Automotive Hardener", key: "autogold-automotive-hardener", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/aGKxqdsnHeRlBSyD.jpg" },
+      { name: "Autogold Metallic Basecoat Systems", key: "autogold-metallic-basecoat-systems", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/oBCvqQshmTbDPZnj.jpg" },
+      { name: "Autogold Toners", key: "autogold-toners", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/zlRQFNfSGltwYNMz.jpg" },
+      { name: "Autogold Silvers", key: "autogold-silvers", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/EkiJFBnnlhKdmRYn.jpg" },
+      { name: "Autogold Automotive Basecoat", key: "autogold-automotive-basecoat", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/veCgqmVGIqdSdSNr.jpg" },
+      { name: "Autogold Automotive Twinpack", key: "autogold-automotive-twinpack", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/LbpmicmixOdCwepR.jpg" },
+      { name: "Autometallic Metallic Basecoat System", key: "autometallic-metallic-basecoat-system", img: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663779625213/UgHtOLflnxmYMxEu.jpg" },
+    ]
+  },
+];
+
+// ── BUILD SIDEBAR ──
+const sidebar = document.getElementById('sidebar');
+CATEGORIES.forEach(cat => {
+  const a = document.createElement('a');
+  a.className = 'sidebar-link';
+  a.href = `#${cat.id}`;
+  a.textContent = cat.title;
+  a.dataset.target = cat.id;
+  sidebar.appendChild(a);
+});
+
+// ── BUILD CATALOGUE ──
+const catalogue = document.getElementById('catalogue');
+
+CATEGORIES.forEach(cat => {
+  const section = document.createElement('section');
+  section.className = 'cat-section';
+  section.id = cat.id;
+
+  section.innerHTML = `
+    <div class="cat-header">
+      <div class="cat-icon">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+      </div>
+      <h2 class="cat-title">${cat.title}</h2>
+      <span class="cat-count">${cat.products.length} items</span>
+    </div>
+    <div class="product-grid" id="grid-${cat.id}"></div>
+  `;
+  catalogue.appendChild(section);
+
+  const grid = document.getElementById(`grid-${cat.id}`);
+  cat.products.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.dataset.name = p.name.toLowerCase();
+    card.dataset.key = p.key.toLowerCase();
+    card.innerHTML = `
+      <img class="card-img" src="${p.img}" alt="${p.name}" loading="lazy"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="card-img-placeholder" style="display:none">
+        <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9l4-4 4 4 5-5 5 5"/>
+          <circle cx="8.5" cy="7.5" r="1.5"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-name">${p.name}</div>
+        <div class="card-key">${p.key}</div>
+      </div>
+    `;
+    card.addEventListener('click', () => openLightbox(p));
+    grid.appendChild(card);
+  });
+});
+
+// ── LIGHTBOX ──
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lb-img');
+const lbTitle = document.getElementById('lb-title');
+const lbKey = document.getElementById('lb-key');
+
+function openLightbox(p) {
+  lbImg.src = p.img;
+  lbImg.alt = p.name;
+  lbTitle.textContent = p.name;
+  lbKey.textContent = p.key;
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── SEARCH ──
+const searchInput = document.getElementById('search');
+const noResults = document.getElementById('no-results');
+const countEl = document.getElementById('search-count');
+
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.toLowerCase().trim();
+  let total = 0, visible = 0;
+
+  document.querySelectorAll('.cat-section').forEach(section => {
+    const cards = section.querySelectorAll('.product-card');
+    let sectionVisible = 0;
+    cards.forEach(card => {
+      total++;
+      const match = !q || card.dataset.name.includes(q) || card.dataset.key.includes(q);
+      card.classList.toggle('hidden', !match);
+      if (match) { sectionVisible++; visible++; }
+    });
+    section.classList.toggle('hidden', sectionVisible === 0);
+  });
+
+  noResults.style.display = visible === 0 && q ? 'block' : 'none';
+  countEl.textContent = q ? `${visible} result${visible !== 1 ? 's' : ''} for "${q}"` : '';
+});
+
+// ── SIDEBAR ACTIVE ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      document.querySelectorAll('.sidebar-link').forEach(a => {
+        a.classList.toggle('active', a.dataset.target === entry.target.id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+
+document.querySelectorAll('.cat-section').forEach(s => observer.observe(s));
+
+// ── BACK TO TOP ──
+const btt = document.getElementById('btt');
+window.addEventListener('scroll', () => {
+  btt.classList.toggle('show', window.scrollY > 400);
+}, { passive: true });
+btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>
